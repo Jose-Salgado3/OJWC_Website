@@ -409,6 +409,39 @@ tr:nth-child(even) td{background:var(--offwhite);}
   .holiday-art .snowman{animation:none;}
 }
 
+/* ===== CAMP EVENT ===== */
+.timeline-item.camp-event{
+  position:relative;overflow:hidden;
+  margin:6px -16px;padding:28px 36px 28px 16px;
+  border:none;
+  background:linear-gradient(90deg, rgba(31,95,191,.16), rgba(211,30,37,.06) 60%, transparent);
+}
+.timeline-item.camp-event .date-badge{border-color:#1F5FBF}
+.timeline-item.camp-event .date-badge .day{color:#FFD400}
+
+.camp-link{color:#FFD400;text-decoration:none;font-weight:600}
+.camp-link:hover{color:#fff;text-decoration:underline}
+
+.timeline-item.camp-event .camp-logo{
+  position:absolute;left:50%;top:50%;
+  height:72px;width:auto;border-radius:8px;
+  transform:translate(-50%,-50%);
+  z-index:0;pointer-events:none;
+}
+
+.event-tag.tag-camp{
+  background:#FFD400;
+  color:#141414;
+  border-color:#FFD400;
+}
+
+.timeline-item.camp-event.past .camp-logo{opacity:.35;filter:grayscale(.6)}
+
+@media (max-width:520px){
+  .timeline-item.camp-event{padding-right:16px}
+  .timeline-item.camp-event .camp-logo{height:48px;opacity:.35}
+}
+
 /* ---------- DOCUMENTS ACCORDION ---------- */
 .doc-list{border:1px solid var(--line);background:var(--surface);margin-top:10px;}
 .doc-item{border-bottom:1px solid var(--line);}
