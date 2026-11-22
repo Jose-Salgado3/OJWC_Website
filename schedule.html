@@ -275,6 +275,25 @@
   })();
 </script>
 
+<script>
+  // Mark past events on the schedule timeline
+  (function(){
+    var SEASON_START_YEAR = 2026; // Aug-Dec = this year, Jan-Jul = next year
+    var months = {JAN:0,FEB:1,MAR:2,APR:3,MAY:4,JUN:5,JUL:6,AUG:7,SEP:8,OCT:9,NOV:10,DEC:11};
+    var today = new Date(); today.setHours(0,0,0,0);
+    document.querySelectorAll('.timeline-item').forEach(function(item){
+      var m = item.querySelector('.date-badge .month');
+      var d = item.querySelector('.date-badge .day');
+      if(!m || !d) return;
+      var mo = months[m.textContent.trim().toUpperCase().slice(0,3)];
+      var day = parseInt(d.textContent, 10);
+      if(mo === undefined || isNaN(day)) return;
+      var year = mo >= 7 ? SEASON_START_YEAR : SEASON_START_YEAR + 1;
+      if(new Date(year, mo, day) < today) item.classList.add('past');
+    });
+  })();
+</script>
+
 </body>
 </body>
 </html>
