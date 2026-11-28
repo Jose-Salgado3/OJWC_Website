@@ -219,6 +219,229 @@ tr:nth-child(even) td{background:var(--offwhite);}
 .home-flag{display:inline-flex;align-items:center;gap:5px;font-family:var(--heading);font-size:10.5px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--red);margin-top:6px;}
 .home-flag::before{content:"★";font-size:11px;}
 
+/* Past events: dimmed, with a red X drawn across the date badge */
+.timeline-item.past .timeline-content{opacity:.5;}
+.timeline-item.past .date-badge{position:relative;overflow:hidden;}
+.timeline-item.past .date-badge .month,
+.timeline-item.past .date-badge .day{opacity:.5;}
+.timeline-item.past .date-badge::before,
+.timeline-item.past .date-badge::after{
+  content:"";position:absolute;left:50%;top:50%;
+  width:130%;height:3px;background:var(--red);border-radius:2px;
+}
+.timeline-item.past .date-badge::before{transform:translate(-50%,-50%) rotate(45deg);animation:draw-x1 .5s ease-out .2s both;}
+.timeline-item.past .date-badge::after{transform:translate(-50%,-50%) rotate(-45deg);animation:draw-x2 .5s ease-out .5s both;}
+
+@keyframes draw-x1{
+  from{transform:translate(-50%,-50%) rotate(45deg) scaleX(0);}
+  to{transform:translate(-50%,-50%) rotate(45deg) scaleX(1);}
+}
+@keyframes draw-x2{
+  from{transform:translate(-50%,-50%) rotate(-45deg) scaleX(0);}
+  to{transform:translate(-50%,-50%) rotate(-45deg) scaleX(1);}
+}
+
+@media (prefers-reduced-motion: reduce){
+  .timeline-item.past .date-badge::before,
+  .timeline-item.past .date-badge::after{animation:none;}
+}
+
+/* ---------- TURKEY TOURNAMENT SPECIAL (full leaf frame) ---------- */
+.timeline-item.turkey-event{
+  position:relative;
+  overflow:hidden;
+  margin:6px -16px;                 /* frame sits outside the column, so the date badge still lines up */
+  padding:28px 36px 28px 16px;      /* room for the 16px leaf frame on every side */
+  border-bottom:none;
+  background-image:
+    /* top edge */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='16' viewBox='0 0 60 16'%3E%3Cellipse cx='9' cy='8' rx='7' ry='3.2' fill='%23D31E25' transform='rotate(-25 9 8)'/%3E%3Cellipse cx='30' cy='8' rx='7' ry='3.2' fill='%23D9531E' transform='rotate(20 30 8)'/%3E%3Cellipse cx='51' cy='8' rx='7' ry='3.2' fill='%23C89A2E' transform='rotate(-15 51 8)'/%3E%3C/svg%3E"),
+    /* bottom edge */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='16' viewBox='0 0 60 16'%3E%3Cellipse cx='9' cy='8' rx='7' ry='3.2' fill='%23C89A2E' transform='rotate(15 9 8)'/%3E%3Cellipse cx='30' cy='8' rx='7' ry='3.2' fill='%23D31E25' transform='rotate(-20 30 8)'/%3E%3Cellipse cx='51' cy='8' rx='7' ry='3.2' fill='%23D9531E' transform='rotate(25 51 8)'/%3E%3C/svg%3E"),
+    /* left edge */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='60' viewBox='0 0 16 60'%3E%3Cellipse cx='8' cy='9' rx='3.2' ry='7' fill='%23D9531E' transform='rotate(-20 8 9)'/%3E%3Cellipse cx='8' cy='30' rx='3.2' ry='7' fill='%23C89A2E' transform='rotate(15 8 30)'/%3E%3Cellipse cx='8' cy='51' rx='3.2' ry='7' fill='%23D31E25' transform='rotate(-10 8 51)'/%3E%3C/svg%3E"),
+    /* right edge */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='60' viewBox='0 0 16 60'%3E%3Cellipse cx='8' cy='9' rx='3.2' ry='7' fill='%23C89A2E' transform='rotate(20 8 9)'/%3E%3Cellipse cx='8' cy='30' rx='3.2' ry='7' fill='%23D31E25' transform='rotate(-15 8 30)'/%3E%3Cellipse cx='8' cy='51' rx='3.2' ry='7' fill='%23D9531E' transform='rotate(10 8 51)'/%3E%3C/svg%3E"),
+    /* warm glow behind the text */
+    linear-gradient(90deg, rgba(217,83,30,.14), rgba(200,154,46,.06) 60%, transparent);
+  background-repeat:repeat-x, repeat-x, repeat-y, repeat-y, no-repeat;
+  background-position:0 0, 30px 100%, 0 0, 100% 0, 0 0;
+  background-size:60px 16px, 60px 16px, 16px 60px, 16px 60px, 100% 100%;
+}
+.timeline-item.turkey-event .date-badge,
+.timeline-item.turkey-event .timeline-content{position:relative;z-index:1;}
+.timeline-item.turkey-event .date-badge{border-color:#D9531E;}
+.timeline-item.turkey-event .date-badge .day{color:#E0A030;}
+
+/* falling leaves, kept inside the frame */
+.turkey-leaves{position:absolute;inset:16px;overflow:hidden;pointer-events:none;z-index:0;}
+.turkey-leaves span{
+  position:absolute;top:0;width:10px;height:10px;
+  border-radius:0 100% 0 100%;opacity:0;
+  animation:leaf-fall 7s linear infinite;
+}
+.turkey-leaves span:nth-child(1){left:12%;background:#D31E25;animation-delay:0s;}
+.turkey-leaves span:nth-child(2){left:32%;background:#D9531E;animation-delay:1.4s;animation-duration:8s;}
+.turkey-leaves span:nth-child(3){left:52%;background:#C89A2E;animation-delay:3s;}
+.turkey-leaves span:nth-child(4){left:70%;background:#A6141A;animation-delay:4.2s;animation-duration:9s;}
+.turkey-leaves span:nth-child(5){left:88%;background:#E0A030;animation-delay:5.6s;}
+@keyframes leaf-fall{
+  0%{transform:translate(0,-12px) rotate(0deg);opacity:0;}
+  10%{opacity:.85;}
+  50%{transform:translate(14px,40px) rotate(180deg);}
+  100%{transform:translate(-10px,100px) rotate(360deg);opacity:0;}
+}
+
+/* the turkey, centered in the row and behind the text */
+.turkey-art{
+  position:absolute;left:50%;top:50%;
+  width:84px;height:auto;margin:-38px 0 0 -42px;
+  z-index:0;pointer-events:none;transform-origin:50% 100%;
+  animation:turkey-bob 3.2s ease-in-out infinite;
+}
+@keyframes turkey-bob{0%,100%{transform:rotate(-2deg);}50%{transform:rotate(2deg);}}
+
+/* after the date passes: no falling leaves, faded turkey (the red X comes from the past-event rules) */
+.timeline-item.turkey-event.past .turkey-leaves{display:none;}
+.timeline-item.turkey-event.past .turkey-art{opacity:.4;animation:none;}
+
+@media (max-width:520px){
+  .timeline-item.turkey-event{padding-right:28px;}
+  .turkey-art{width:56px;margin:-26px 0 0 -28px;opacity:.25;}
+}
+@media (prefers-reduced-motion: reduce){
+  .turkey-leaves{display:none;}
+  .turkey-art{animation:none;}
+}
+
+/* ---------- HOLIDAY TOURNAMENT SPECIAL (string lights) ---------- */
+.timeline-item.holiday-event{
+  --bulb-h-red:radial-gradient(circle at 12px 6px,#D31E25 0 3px,rgba(211,30,37,.35) 3.5px 6px,transparent 6.5px);
+  --bulb-v-red:radial-gradient(circle at 6px 12px,#D31E25 0 3px,rgba(211,30,37,.35) 3.5px 6px,transparent 6.5px);
+  --bulb-h-green:radial-gradient(circle at 12px 6px,#3FCF8E 0 3px,rgba(63,207,142,.35) 3.5px 6px,transparent 6.5px);
+  --bulb-v-green:radial-gradient(circle at 6px 12px,#3FCF8E 0 3px,rgba(63,207,142,.35) 3.5px 6px,transparent 6.5px);
+
+  position:relative;
+  overflow:hidden;
+  margin:6px -16px;                 /* frame sits outside the column, so the date badge still lines up */
+  padding:28px 36px 28px 16px;      /* room for the 12px bulb frame on every side */
+  border-bottom:none;
+  background:linear-gradient(90deg, rgba(211,30,37,.12), rgba(46,139,87,.08) 60%, transparent);
+}
+.timeline-item.holiday-event .date-badge,
+.timeline-item.holiday-event .timeline-content{position:relative;z-index:1;}
+.timeline-item.holiday-event .date-badge{border-color:#D31E25;}
+.timeline-item.holiday-event .date-badge .day{color:#3FCF8E;}
+
+/* string of bulbs: red and green layers twinkle in opposite phases */
+.holiday-lights{position:absolute;inset:0;pointer-events:none;z-index:0;}
+.holiday-lights::before,
+.holiday-lights::after{
+  content:"";position:absolute;inset:0;
+  background-repeat:repeat-x,repeat-x,repeat-y,repeat-y;
+  background-size:24px 12px,24px 12px,12px 24px,12px 24px;
+}
+.holiday-lights::before{
+  background-image:var(--bulb-h-red),var(--bulb-h-red),var(--bulb-v-red),var(--bulb-v-red);
+  background-position:0 0,0 100%,0 0,100% 0;
+  animation:twinkle-a 1.6s ease-in-out infinite;
+}
+.holiday-lights::after{
+  background-image:var(--bulb-h-green),var(--bulb-h-green),var(--bulb-v-green),var(--bulb-v-green);
+  background-position:12px 0,12px 100%,0 12px,100% 12px;
+  animation:twinkle-b 1.6s ease-in-out infinite;
+}
+@keyframes twinkle-a{0%,100%{opacity:1;}50%{opacity:.3;}}
+@keyframes twinkle-b{0%,100%{opacity:.3;}50%{opacity:1;}}
+
+/* falling snow, kept inside the frame */
+.holiday-snow{position:absolute;inset:14px;overflow:hidden;pointer-events:none;z-index:0;}
+.holiday-snow span{
+  position:absolute;top:0;width:5px;height:5px;border-radius:50%;
+  background:#fff;opacity:0;animation:snow-fall 6s linear infinite;
+}
+.holiday-snow span:nth-child(1){left:8%;animation-delay:0s;}
+.holiday-snow span:nth-child(2){left:24%;animation-delay:1.2s;animation-duration:7s;}
+.holiday-snow span:nth-child(3){left:41%;animation-delay:2.6s;}
+.holiday-snow span:nth-child(4){left:58%;animation-delay:.8s;animation-duration:8s;}
+.holiday-snow span:nth-child(5){left:74%;animation-delay:3.4s;}
+.holiday-snow span:nth-child(6){left:90%;animation-delay:4.6s;animation-duration:7s;}
+@keyframes snow-fall{
+  0%{transform:translate(0,-8px);opacity:0;}
+  10%{opacity:.85;}
+  50%{transform:translate(10px,35px);}
+  100%{transform:translate(-6px,90px);opacity:0;}
+}
+
+/* Santa and the snowman, centered and behind the text */
+.holiday-art{
+  position:absolute;left:50%;top:50%;
+  width:112px;height:auto;margin:-40px 0 0 -56px;
+  z-index:0;pointer-events:none;
+}
+.holiday-art .santa,
+.holiday-art .snowman{
+  transform-box:fill-box;transform-origin:50% 100%;
+  animation:shove 1.8s ease-in-out infinite;
+}
+@keyframes shove{
+  0%,100%{transform:translateX(-3px) rotate(-1.5deg);}
+  50%{transform:translateX(3px) rotate(1.5deg);}
+}
+
+/* after the date passes: lights dim and stop, snow stops, wrestlers freeze (the red X comes from the past-event rules) */
+.timeline-item.holiday-event.past .holiday-snow{display:none;}
+.timeline-item.holiday-event.past .holiday-art{opacity:.4;}
+.timeline-item.holiday-event.past .holiday-art .santa,
+.timeline-item.holiday-event.past .holiday-art .snowman{animation:none;}
+.timeline-item.holiday-event.past .holiday-lights::before,
+.timeline-item.holiday-event.past .holiday-lights::after{animation:none;opacity:.35;}
+
+@media (max-width:520px){
+  .timeline-item.holiday-event{padding-right:28px;}
+  .holiday-art{width:72px;margin:-26px 0 0 -36px;opacity:.25;}
+}
+@media (prefers-reduced-motion: reduce){
+  .holiday-snow{display:none;}
+  .holiday-lights::before,
+  .holiday-lights::after{animation:none;opacity:1;}
+  .holiday-art .santa,
+  .holiday-art .snowman{animation:none;}
+}
+
+/* ===== CAMP EVENT ===== */
+.timeline-item.camp-event{
+  position:relative;overflow:hidden;
+  margin:6px -16px;padding:28px 36px 28px 16px;
+  border:none;
+  background:linear-gradient(90deg, rgba(31,95,191,.16), rgba(211,30,37,.06) 60%, transparent);
+}
+.timeline-item.camp-event .date-badge{border-color:#1F5FBF}
+.timeline-item.camp-event .date-badge .day{color:#FFD400}
+
+.camp-link{color:#FFD400;text-decoration:none;font-weight:600}
+.camp-link:hover{color:#fff;text-decoration:underline}
+
+.timeline-item.camp-event .camp-logo{
+  position:absolute;left:50%;top:50%;
+  height:72px;width:auto;border-radius:8px;
+  transform:translate(-50%,-50%);
+  z-index:0;pointer-events:none;
+}
+
+.event-tag.tag-camp{
+  background:#FFD400;
+  color:#141414;
+  border-color:#FFD400;
+}
+
+.timeline-item.camp-event.past .camp-logo{opacity:.35;filter:grayscale(.6)}
+
+@media (max-width:520px){
+  .timeline-item.camp-event{padding-right:16px}
+  .timeline-item.camp-event .camp-logo{height:48px;opacity:.35}
+}
+
 /* ---------- DOCUMENTS ACCORDION ---------- */
 .doc-list{border:1px solid var(--line);background:var(--surface);margin-top:10px;}
 .doc-item{border-bottom:1px solid var(--line);}
