@@ -624,6 +624,88 @@ tr:nth-child(even) td{background:var(--offwhite);}
 
 @media (max-width:520px){
   .tier-grid.top-tier{grid-template-columns:1fr;}
+
+  
+}
+
+/* ===== SPONSOR WALL ===== */
+.sponsor-wall{
+  position:relative;max-width:1100px;margin:10px auto 48px;
+  padding:34px 22px 30px;
+  background:
+    linear-gradient(180deg, rgba(211,30,37,.14), rgba(0,0,0,.25) 40%, transparent),
+    repeating-linear-gradient(135deg, rgba(255,255,255,.025) 0 10px, transparent 10px 20px);
+  border-top:4px solid var(--red);
+  border-radius:4px;
+  text-align:center;overflow:hidden;
+}
+.sponsor-wall::after{            /* slow light sweep */
+  content:"";position:absolute;top:0;bottom:0;left:-40%;width:30%;
+  background:linear-gradient(100deg, transparent, rgba(255,255,255,.07), transparent);
+  transform:skewX(-18deg);
+  animation:sw-sweep 7s ease-in-out infinite;
+  pointer-events:none;
+}
+@keyframes sw-sweep{0%,60%{left:-40%}100%{left:130%}}
+
+.sw-head{position:relative;z-index:1;margin-bottom:26px}
+.sw-kicker{
+  display:inline-block;font:600 .8rem 'Oswald',sans-serif;
+  letter-spacing:.22em;text-transform:uppercase;color:var(--gray-text);
+}
+.sw-title{
+  margin:6px 0 10px;
+  font:400 clamp(2rem,6vw,3.4rem)/1.05 'Anton',sans-serif;
+  letter-spacing:.02em;text-transform:uppercase;
+  color:#fff;
+  -webkit-text-stroke:2px var(--red);
+  text-shadow:0 3px 0 var(--red-dark), 0 8px 18px rgba(0,0,0,.5);
+}
+.sw-sub{margin:0 auto;max-width:620px;color:var(--gray-text);font-size:1rem}
+
+.sponsor-grid{
+  position:relative;z-index:1;
+  display:grid;gap:16px;
+  grid-template-columns:repeat(4,1fr);
+}
+.sponsor-tile{
+  display:flex;align-items:center;justify-content:center;
+  height:120px;padding:16px;
+  background:#fff;border-radius:8px;
+  border-bottom:4px solid var(--red);
+  box-shadow:0 4px 14px rgba(0,0,0,.4);
+  transition:transform .22s, box-shadow .22s;
+  opacity:0;animation:sw-pop .6s ease-out forwards;
+}
+.sponsor-tile img{max-width:100%;max-height:100%;object-fit:contain}
+a.sponsor-tile:hover{
+  transform:translateY(-6px) scale(1.03);
+  box-shadow:0 12px 26px rgba(0,0,0,.55), 0 0 0 2px var(--red);
+}
+@keyframes sw-pop{
+  from{opacity:0;transform:translateY(14px) scale(.96)}
+  to{opacity:1;transform:none}
+}
+.sponsor-tile:nth-child(1){animation-delay:.05s}
+.sponsor-tile:nth-child(2){animation-delay:.12s}
+.sponsor-tile:nth-child(3){animation-delay:.19s}
+.sponsor-tile:nth-child(4){animation-delay:.26s}
+.sponsor-tile:nth-child(5){animation-delay:.33s}
+.sponsor-tile:nth-child(6){animation-delay:.40s}
+.sponsor-tile:nth-child(7){animation-delay:.47s}
+.sponsor-tile:nth-child(8){animation-delay:.54s}
+
+@media (max-width:900px){
+  .sponsor-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:520px){
+  .sponsor-wall{padding:26px 12px 22px}
+  .sponsor-grid{gap:10px}
+  .sponsor-tile{height:96px;padding:12px}
+}
+@media (prefers-reduced-motion:reduce){
+  .sponsor-wall::after{animation:none;display:none}
+  .sponsor-tile{animation:none;opacity:1}
 }
   /*TOP TIER CHANGE STOP*/
   
@@ -632,6 +714,8 @@ tr:nth-child(even) td{background:var(--offwhite);}
 /*Added this for replacing the sponsorship tiers with the flyer but reverted.*/
 .sponsor-flyer{max-width:520px;margin:20px auto 30px;text-align:center;}
 .sponsor-flyer img{width:100%;height:auto;border-radius:8px;border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,0.4);}
+
+
 /* ---------- CONTACT ---------- */
 .huddle{padding:70px 0;background:var(--surface);}
 .huddle h2{color:var(--red);font-size:clamp(24px,3vw,32px);}
