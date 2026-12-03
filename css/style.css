@@ -628,6 +628,30 @@ tr:nth-child(even) td{background:var(--offwhite);}
   
 }
 
+/* ===== SPONSORSHIP TIERS HEADING ===== */
+h3.tiers-heading,
+.page-block h3.tiers-heading{
+  margin:40px 0 18px;
+  font-family:'Oswald',sans-serif;
+  font-weight:700;
+  font-size:1.9rem;
+  line-height:1.15;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--red);
+  text-align:center;
+}
+h3.tiers-heading::after,
+.page-block h3.tiers-heading::after{
+  content:"";display:block;
+  width:64px;height:4px;margin:10px auto 0;
+  background:var(--red);border-radius:2px;
+}
+.tiers-heading::after{
+  content:"";display:block;
+  width:64px;height:4px;margin:10px auto 0;
+  background:var(--red);border-radius:2px;
+}
 /* ===== SPONSOR WALL ===== */
 .sponsor-wall{
   position:relative;max-width:1100px;margin:10px auto 48px;
