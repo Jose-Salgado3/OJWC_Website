@@ -579,6 +579,62 @@ tr:nth-child(even) td{background:var(--offwhite);}
   .timeline-item.camp-event .camp-logo{height:48px;opacity:.35}
 }
 
+/* ===== LEAGUE CHAMPIONSHIPS ===== */
+.timeline-item.league-event{
+  --gold:#F2B705;
+  --gold-hi:#FFE27A;
+  position:relative;overflow:hidden;
+  margin:6px -16px;padding:30px 36px 30px 11px;
+  border:none;
+  border-left:5px solid var(--gold);
+  border-top:1px solid rgba(242,183,5,.35);
+  border-bottom:1px solid rgba(242,183,5,.35);
+  background:
+    radial-gradient(ellipse 220px 90px at 50% 50%, rgba(242,183,5,.28), transparent 70%),
+    linear-gradient(90deg, rgba(242,183,5,.16), rgba(0,0,0,.45) 55%, rgba(242,183,5,.10));
+}
+.timeline-item.league-event::after{              /* gold shine sweep */
+  content:"";position:absolute;top:0;bottom:0;left:-30%;width:22%;
+  background:linear-gradient(100deg, transparent, rgba(255,226,122,.18), transparent);
+  transform:skewX(-20deg);
+  animation:league-sweep 6s ease-in-out infinite;
+  pointer-events:none;z-index:0;
+}
+@keyframes league-sweep{0%,55%{left:-30%}100%{left:125%}}
+
+.timeline-item.league-event .date-badge{border-color:var(--gold)}
+.timeline-item.league-event .date-badge .day{color:var(--gold-hi)}
+.timeline-item.league-event .timeline-content{position:relative;z-index:1}
+.timeline-item.league-event .timeline-content h4{
+  text-shadow:0 0 12px rgba(242,183,5,.35);
+}
+
+.timeline-item.league-event .event-tag.tag-league{
+  background:linear-gradient(180deg, var(--gold-hi), var(--gold));
+  color:#141414;
+  border-color:var(--gold);
+  font-weight:700;
+}
+
+.timeline-item.league-event .league-belt{
+  position:absolute;left:50%;top:50%;
+  height:84px;width:auto;
+  transform:translate(-50%,-50%);
+  z-index:0;pointer-events:none;
+  filter:drop-shadow(0 4px 10px rgba(0,0,0,.6));
+}
+
+.timeline-item.league-event.past .league-belt{opacity:.55}
+.timeline-item.league-event.past::after{animation:none;display:none}
+
+@media (max-width:520px){
+  .timeline-item.league-event{padding-right:16px}
+  .timeline-item.league-event .league-belt{height:56px;opacity:.7}
+}
+@media (prefers-reduced-motion:reduce){
+  .timeline-item.league-event::after{animation:none;display:none}
+}
+
 /* ---------- DOCUMENTS ACCORDION ---------- */
 .doc-list{border:1px solid var(--line);background:var(--surface);margin-top:10px;}
 .doc-item{border-bottom:1px solid var(--line);}
