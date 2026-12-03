@@ -314,6 +314,47 @@ tr:nth-child(even) td{background:var(--offwhite);}
   .turkey-art{animation:none;}
 }
 
+/* ===== VARSITY DUALS ===== */
+.timeline-item.varsity-duals-event{
+  --a1:#A6192E;   /* Bethel crimson */
+  --a2:#9AA0A6;   /* Bethel gray */
+  position:relative;overflow:hidden;
+  margin:6px -16px;padding:28px 36px 28px 11px;
+  border:none;
+  border-left:5px solid var(--a1);
+  background:linear-gradient(90deg,
+    rgba(166,25,46,.42) 0%,
+    rgba(154,160,166,.20) 50%,
+    rgba(0,0,0,.35) 100%);
+}
+.timeline-item.varsity-duals-event .date-badge{border-color:var(--a1)}
+.timeline-item.varsity-duals-event .date-badge .day{color:#fff}
+
+.timeline-item.varsity-duals-event .event-tag.tag-varsity-duals{
+  background:var(--a1);
+  color:#fff;
+  border-color:var(--a1);
+}
+
+.timeline-item.varsity-duals-event .varsity-duals-logo{
+  position:absolute;left:50%;top:50%;
+  height:95px;width:auto;
+  transform:translate(-50%,-50%);
+  z-index:0;pointer-events:none;
+}
+
+.timeline-item.varsity-duals-event.past .varsity-duals-logo{opacity:.55}
+
+@media (max-width:520px){
+  .timeline-item.varsity-duals-event{padding-right:16px}
+  .timeline-item.varsity-duals-event .varsity-duals-logo{
+    height:64px;
+    opacity:.6;
+    left:50%;
+    transform:translate(-50%,-50%);
+  }
+}
+
 /* ---------- HOLIDAY TOURNAMENT SPECIAL (string lights) ---------- */
 .timeline-item.holiday-event{
   --bulb-h-red:radial-gradient(circle at 12px 6px,#D31E25 0 3px,rgba(211,30,37,.35) 3.5px 6px,transparent 6.5px);
@@ -467,6 +508,44 @@ tr:nth-child(even) td{background:var(--offwhite);}
   .rising-art .star-face,.rising-art .tw{animation:none}
   .rising-sparkles span{animation:none;opacity:.5}
 }
+
+/* ===== ORTING HIGH SCHOOL DUALS ===== */
+.timeline-item.ohs-event{
+  position:relative;overflow:hidden;
+  margin:6px -16px;padding:28px 36px 28px 16px;
+  border:none;
+  border-left:5px solid #D31E25;
+  background:
+    repeating-linear-gradient(135deg, rgba(255,255,255,.04) 0 8px, rgba(211,30,37,.10) 8px 16px),
+    linear-gradient(90deg, rgba(211,30,37,.20), rgba(0,0,0,.30) 70%, transparent);
+}
+.timeline-item.ohs-event .date-badge{border-color:#D31E25}
+.timeline-item.ohs-event .date-badge .day{color:#fff}
+.timeline-item.ohs-event .timeline-content{position:relative;z-index:1}
+
+.event-tag.tag-ohs{
+  background:#D31E25;
+  color:#fff;
+  border-color:#D31E25;
+}
+
+.timeline-item.ohs-event .ohs-logo{
+  position:absolute;left:50%;top:50%;
+  height:76px;width:auto;
+  transform:translate(-50%,-50%);
+  z-index:0;pointer-events:none;
+}
+
+.timeline-item.ohs-event.past .ohs-logo{opacity:.55}
+
+@media (max-width:520px){
+  .timeline-item.ohs-event .ohs-logo{
+    opacity:1;
+    -webkit-mask-image:linear-gradient(to right, transparent 0%, #000 45%);
+    mask-image:linear-gradient(to right, transparent 0%, #000 45%);
+  }
+}
+
 /* ===== CAMP EVENT ===== */
 .timeline-item.camp-event{
   position:relative;overflow:hidden;
