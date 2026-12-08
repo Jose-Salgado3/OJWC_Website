@@ -430,6 +430,13 @@ tr:nth-child(even) td{background:var(--offwhite);}
   50%{transform:translateX(3px) rotate(1.5deg);}
 }
 
+.holiday-link{
+  color:#3FCF8E;
+  font-weight:600;
+  text-decoration:none;
+}
+.holiday-link:hover{color:#fff;text-decoration:underline}
+
 /* ===== RISING STAR TOURNAMENT SPECIAL ===== */
 .timeline-item.rising-event{
   position:relative;overflow:hidden;
